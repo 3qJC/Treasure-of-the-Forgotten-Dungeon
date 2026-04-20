@@ -1,0 +1,94 @@
+References
+
+1.ChatGPT (OpenAI)
+Some parts of the implementation were developed with the assistance of ChatGPT. 
+This includes guidance on:
+
+a- Camera system (viewport following the player) ---------------------------------------------------
+
+b- Player interaction mechanics (chest collection)-------------------------------------------
+
+function setChestTile(chest, collected)
+function tryCollectChest()
+function finishCollectChest(chest) 
+function updateCollectAnimation() 
+
+c- Map rendering ------------------------------------------------------------
+
+function getTileSource(tileId)
+function drawTile(tileId, screenX, screenY, opacity = 1) 
+function drawMap
+
+d- Invincible frames ---------------------------------------
+
+  const sx = player.currentFrame * SPRITE_CONFIG.frameWidth;
+  let alpha = 1;
+  if (player.invincibleFrames > 0) alpha = Math.sin(Date.now() * 0.02) * 0.3 + 0.7;
+  ctx.globalAlpha = alpha;
+-------------------------------------------------------------------------------------------------------
+
+All generated code was reviewed, modified, and integrated into the project by the author.
+
+
+
+2.Tiled Map Editor Documentation
+https://www.mapeditor.org/
+
+Used to understand: 
+    JSON map structure
+    Tile layers and global tile IDs.
+
+
+
+
+3.Video
+
+Franks laboratory.(2021,May,28).How To Code Flying Creatures with JavaScript[Video].YouTube. https://www.youtube.com/watch?v=pyhb8Y9qKUI 
+34min-44min.
+
+This includes guidance on:
+Enemy AI behavior -----------------------------------------------------------------------
+
+update(playerX, playerY) {
+    if (this.state === ENEMY_STATE.DEATH) { this.updateAnimation(); return; }
+    const dx = playerX - this.x, dy = playerY - this.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance < this.detectRange && distance > 5) {
+      const moveX = (dx / distance) * this.speed;
+      const moveY = (dy / distance) * this.speed;
+      let newX = this.x + moveX, newY = this.y + moveY;
+      if (canEnemyMoveTo(this, newX, this.y)) this.x = newX;
+      if (canEnemyMoveTo(this, this.x, newY)) this.y = newY;
+      if (dx < 0) this.facingLeft = true;
+      else if (dx > 0) this.facingLeft = false;
+    }
+    if (this.collisionDamageCooldown > 0) this.collisionDamageCooldown--;
+    this.updateAnimation();
+  }
+  checkCollisionWithPlayer(player) {
+    if (this.state === ENEMY_STATE.DEATH) return false;
+    if (player.invincibleFrames > 0 || player.isDead) return false;
+    if (this.collisionDamageCooldown > 0) return false;
+    if (this.x < player.x + player.hitboxWidth && this.x + this.hitboxWidth > player.x &&
+        this.y < player.y + player.hitboxHeight && this.y + this.hitboxHeight > player.y) {
+      this.collisionDamageCooldown = this.collisionCooldownMax;
+      return true;
+    }
+    return false;
+  }
+
+-------------------------------------------------------------------------------------------------------------
+
+4.Assets
+https://anokolisa.itch.io/free-pixel-art-asset-pack-topdown-tileset-rpg-16x16-sprites
+
+Used for:
+   a.tileset
+   b.Player sprites
+   c.Enemy sprites
+
+https://jhawk-studios.itch.io/free-music-store
+
+Used for: background music and sound
+
+All work submitted is my own. Any external resources used have been properly acknowledged above.

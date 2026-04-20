@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Treasure of the Forgotten Dungeon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body>
+    <section>
+        <article>
+            <h1>Treasure of the Forgotten Dungeon</h1>
+            <p>Defeat enemies, collect treasures</p>
+        </article>
+
+        <div class="legend-section">
+            <div style="text-align: center;">
+                <div class="legend-title">Introduction</div>
+            </div>
+            <div class="legend-container">
+                <div class="legend-card">
+                    <h3>Enemy</h3>
+                    <p>Avoid them or kill them!</p>
+                    <img src="static/assets/enemy.png" height="120">
+                    <p>Attack: Space</p>
+                </div>
+                
+                <div class="legend-card">
+                    <h3>Door</h3>
+                    <p>What's behind the door?</p>
+                    <img src="static/assets/door.png" height="120">
+                    <p>Open door: E</p>
+                </div>
+               
+                <div class="legend-card">
+                    <h3>Chest</h3>
+                    <p>Any treasure inside?</p>
+                    <img src="static/assets/treasure.png" height="120">
+                    <p>Collect treasure: F</p>
+                </div>
+            </div>
+        </div>
+        <p><strong>Cheat:</strong> Click "Cheat Mode" button in game to become super fast & powerful.</p>
+
+        <form action="{{ url_for('game') }}" method="POST">
+            <input type="text" name="username" placeholder="Enter your name" required>
+            <button type="submit">Start Game</button>
+        </form>
+    </section>
+
+    <audio id="bgm1" loop preload="auto">
+        <source src="{{ url_for('static', filename='audio/bgm1.mp3') }}" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const bgm = document.getElementById('bgm1');
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            bgm.play().then(() => {
+                audioUnlocked = true;
+            });
+            document.removeEventListener('click', unlockAudio);
+            document.removeEventListener('keydown', unlockAudio);
+        }
+        document.addEventListener('click', unlockAudio);
+        document.addEventListener('keydown', unlockAudio);
+    </script>
+</body>
+</html>

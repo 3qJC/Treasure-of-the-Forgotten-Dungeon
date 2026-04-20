@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Treasure of the Forgotten Dungeon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body>
+    <button id="cheatToggleBtn" class="cheat-toggle-btn">CheatMode OFF</button>
+    <section>
+        <article>
+            <h1>Treasure of the Forgotten Dungeon</h1>
+            <p>Welcome, <span class="username-highlight">{{ username }}</span> !  May the treasure be yours.</p>
+        </article>
+
+        <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+        <article class="game-footer">
+            <article class="control-badge">
+                <span>Move:</span>
+                <span class="key">W/A/S/D</span>
+                <span class="key">↑↓←→</span>
+            </article>
+            <article class="control-badge">
+                <span>Attack:</span>
+                <span class="key">Space</span>
+            </article>
+            <article class="control-badge">
+                <span>Open door:</span>
+                <span class="key">E</span>
+            </article>
+            <article class="control-badge">
+                <span>Collect treasure:</span>
+                <span class="key">F</span>
+            </article>
+        </article>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/game4.js') }}" type="module"></script>
+    <script>
+        const btn = document.getElementById('cheatToggleBtn');
+        btn.addEventListener('click', () => {
+            if (window.toggleCheatMode) {
+                window.toggleCheatMode();
+                setTimeout(() => {
+                    btn.textContent = btn.textContent.includes('OFF') ? 'Cheat Mode ON' : 'Cheat Mode OFF';
+                }, 50);
+            }
+        });
+    </script>
+</body>
+</html>
